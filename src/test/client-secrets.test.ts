@@ -15,8 +15,10 @@ function sourceFiles(directory: string): string[] {
 
 describe("límite de secretos", () => {
   it("no referencia secretos en módulos Client Component", () => {
+    const clientDirective = /^['\"]use client['\"];?$/m;
+
     const offenders = sourceFiles(join(process.cwd(), "src"))
-      .filter((path) => readFileSync(path, "utf8").includes('"use client"'))
+      .filter((path) => clientDirective.test(readFileSync(path, "utf8")))
       .filter((path) =>
         /SUPABASE_SERVICE_ROLE_KEY|env\.server|privateEnvironment/.test(
           readFileSync(path, "utf8"),

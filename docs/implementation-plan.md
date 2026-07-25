@@ -21,6 +21,7 @@ La invalidación de caché ocurre después de una transacción exitosa. Las oper
 ├── docs/
 │   ├── decisions/                 # ADRs
 │   ├── phase-0-approval.md
+│   ├── phase-1-approval.md
 │   ├── performance-budgets.md
 │   ├── product-brief.md
 │   ├── information-architecture.md
@@ -74,13 +75,13 @@ La IA solo puede proponer campos del `DocumentData`; nunca entrega HTML, CSS, co
 - Entregar inventario de contenido/activos y clasificación público/privado.
 - **Salida:** decisiones registradas, alcance v1 y criterios de éxito aprobados. No hay UI final.
 
-### Fase 1 — Base reproducible (implementación preparada; verificación bloqueada)
+### Fase 1 — Base reproducible (cerrada y aprobada)
 
 - Inicializar Next.js/TypeScript estricto, lint/formato, CSS Modules, Vitest y Playwright.
 - Configurar entornos y clientes Supabase server/browser sin secretos expuestos.
 - Añadir CI con lint, tipos, unitarias y build; página técnica mínima, no diseño final.
 - **Pruebas:** configuración, variables Zod, smoke test y verificación de bundle.
-- **Salida:** clone-to-green documentado. Véanse `README.md`, ADR 0004 y la CI. No requiere secretos ni proyecto Supabase activo. El cierre queda pendiente de generar el lockfile y ejecutar toda la matriz tras recuperar acceso al registro npm; el diagnóstico vigente está en `docs/phase-1-blocker.md`.
+- **Salida:** clone-to-green documentado y verificado. Véanse `README.md`, ADR 0004, la CI y `docs/phase-1-approval.md`. No requiere secretos ni proyecto Supabase activo. El bloqueo previo de registro y lockfile quedó resuelto; `docs/phase-1-blocker.md` se conserva como registro histórico.
 
 ### Fase 2 — Datos, Auth y RLS
 
@@ -141,4 +142,4 @@ La IA solo puede proponer campos del `DocumentData`; nunca entrega HTML, CSS, co
 - Aprobar motor PDF tras spike y política de accesibilidad documental.
 - Aprobar tratamiento de datos por IA antes de activar Groq.
 
-La Fase 0 fue aprobada en `docs/phase-0-approval.md` y autorizó exclusivamente Fase 1. No se comenzará Fase 2 sin una nueva revisión explícita.
+Las Fases 0 y 1 fueron aprobadas en `docs/phase-0-approval.md` y `docs/phase-1-approval.md`. No se comenzará Fase 2 sin una nueva revisión explícita.

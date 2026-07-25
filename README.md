@@ -4,7 +4,7 @@ Base técnica para una plataforma científica personal. `Picewb` es el nombre de
 
 ## Estado
 
-Fase 0 cerrada y base de Fase 1 preparada: configuración reproducible, página técnica `DEMO`, validación de entorno y adaptadores mínimos de Supabase. No existen todavía interfaz pública final, Auth, migraciones de negocio, CRUD, panel administrativo, IA, PDF ni animaciones narrativas.
+Fases 0 y 1 cerradas: configuración reproducible, página técnica `DEMO`, validación de entorno y adaptadores mínimos de Supabase. No existen todavía interfaz pública final, Auth, migraciones de negocio, CRUD, panel administrativo, IA, PDF ni animaciones narrativas.
 
 ## Requisitos
 
@@ -49,7 +49,7 @@ El build local funciona con todas ausentes. Nunca completar `.env.example` con v
 
 Antes del primer e2e, instalar Chromium con `npx playwright install chromium`. En Linux puede requerir `npx playwright install --with-deps chromium`.
 
-## Clone-to-green (pendiente de lockfile)
+## Clone-to-green verificado
 
 Desde una clonación limpia y sin secretos:
 
@@ -73,8 +73,8 @@ npm run build
 - `docs/decisions`: ADR de decisiones aprobadas.
 - `.github/workflows/quality.yml`: CI reproducible sin despliegue.
 
-Los presupuestos iniciales se documentan en `docs/performance-budgets.md`. El alcance completo y la aprobación están en `docs/phase-0-approval.md`. No comenzar Fase 2 sin revisión explícita.
+Los presupuestos iniciales se documentan en `docs/performance-budgets.md`. El alcance y las aprobaciones están en `docs/phase-0-approval.md` y `docs/phase-1-approval.md`. No comenzar Fase 2 sin revisión explícita.
 
-## Limitación conocida de esta entrega
+## Cierre de Fase 1
 
-El proxy del entorno sigue devolviendo HTTP 403 para el registro oficial de npm. No fue posible descargar dependencias, generar `package-lock.json` ni ejecutar lint, typecheck, pruebas y build con dependencias locales. La Fase 1 no debe considerarse formalmente cerrada hasta generar el lockfile y completar sin errores la secuencia clone-to-green anterior. El diagnóstico y los comandos seguros para Windows están en `docs/phase-1-blocker.md`.
+La secuencia clone-to-green se completó correctamente el 2026-07-25, incluido `npm ci`, formato, lint, tipos, pruebas unitarias, build y Playwright. `docs/phase-1-approval.md` conserva los resultados; `docs/phase-1-blocker.md` queda como registro histórico del bloqueo resuelto. La Fase 2 sigue sin autorización.

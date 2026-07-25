@@ -5,15 +5,18 @@ import { fileURLToPath } from "node:url";
 const directory = dirname(fileURLToPath(import.meta.url));
 const compat = new FlatCompat({ baseDirectory: directory });
 
-export default [
+const config = [
   {
     ignores: [
       ".next/**",
       "coverage/**",
       "node_modules/**",
+      "next-env.d.ts",
       "playwright-report/**",
       "test-results/**",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
+
+export default config;
