@@ -8,13 +8,13 @@ En esta etapa solo se define el producto. No se desarrollan pantallas finales ni
 
 ## Usuarios y necesidades
 
-| Usuario | Necesidad principal | Resultado esperado |
-| --- | --- | --- |
-| Visitante científico | Evaluar líneas, métodos y evidencia | Comprende el trabajo y llega a las fuentes originales |
-| Colaborador o institución | Detectar afinidad y contactar | Encuentra proyectos, afiliaciones y un canal profesional verificable |
-| Comunicador o estudiante | Obtener una lectura gradual | Accede a resúmenes claros sin perder precisión |
-| `owner` | Gobernar el corpus y su publicación | Control total, auditoría, papelera y revisión previa |
-| `editor` | Preparar y relacionar contenidos | Flujo editorial seguro sin capacidad de purga o gestión de roles |
+| Usuario                   | Necesidad principal                 | Resultado esperado                                                   |
+| ------------------------- | ----------------------------------- | -------------------------------------------------------------------- |
+| Visitante científico      | Evaluar líneas, métodos y evidencia | Comprende el trabajo y llega a las fuentes originales                |
+| Colaborador o institución | Detectar afinidad y contactar       | Encuentra proyectos, afiliaciones y un canal profesional verificable |
+| Comunicador o estudiante  | Obtener una lectura gradual         | Accede a resúmenes claros sin perder precisión                       |
+| `owner`                   | Gobernar el corpus y su publicación | Control total, auditoría, papelera y revisión previa                 |
+| `editor`                  | Preparar y relacionar contenidos    | Flujo editorial seguro sin capacidad de purga o gestión de roles     |
 
 ## Alcance inicial
 
@@ -43,28 +43,35 @@ Queda fuera inicialmente:
 4. **Contenido durable.** Los datos estructurados sirven a web, previsualización y PDF sin duplicación.
 5. **Fallo seguro.** Si IA, animaciones o servicios secundarios fallan, la edición manual y la lectura pública continúan.
 
-## Supuestos a validar
+## Supuestos y decisiones de alcance
 
-- Habrá un solo perfil científico público y pocos administradores.
-- El idioma inicial será español; el modelo reserva traducciones, pero no se implementarán hasta decidir el flujo editorial.
-- Las publicaciones enlazarán DOI u otra fuente; el sistema no alojará copias sin confirmar derechos.
+Aprobados para V1:
+
+- Habrá un único perfil científico público y español será el único idioma inicial.
+- Las publicaciones se registrarán manualmente; DOI y enlaces externos serán opcionales cuando existan.
+- El contacto usará correo o enlaces profesionales, sin formulario ni mensajes almacenados.
+- Las previsualizaciones requerirán autenticación, sin enlaces compartibles.
+- No habrá analítica, cookies de seguimiento ni métricas de popularidad.
+- Todo fixture será `DEMO`; no se cargará información real sin autorización.
+
+Aún por validar:
+
 - Las instituciones pueden cambiar en el tiempo, por lo que afiliaciones y colaboraciones necesitan fechas y contexto.
 - Un resultado relevante es una afirmación curada y respaldada, no una métrica aislada.
-- Supabase cubrirá la escala, residencia y necesidades de recuperación esperadas.
-- La previsualización autenticada es suficiente; compartir borradores mediante enlaces firmados queda pendiente.
+- Región, escala, presupuesto, backups y disponibilidad de Supabase requieren datos reales.
 
 ## Riesgos y mitigaciones
 
-| Riesgo | Impacto | Mitigación inicial |
-| --- | --- | --- |
-| IA inventa datos o altera matices | Daño reputacional científico | Salida estructurada, campos faltantes, fuentes, revisión y publicación humana |
-| Relaciones editoriales demasiado rígidas | Contenido difícil de mantener | Núcleo tipado y relaciones extensibles con casos de uso probados |
-| Exposición por RLS o URL de Storage | Filtración de borradores | Denegar por defecto, buckets separados, URLs firmadas y pruebas de políticas |
-| Borrado accidental o en cascada | Pérdida de corpus | Papelera, dependencias, ventana de retención, confirmación reforzada y backups |
-| Diseño espectacular pero ilegible | Pérdida de comprensión y accesibilidad | Dirección editorial, lectura sin movimiento y presupuestos de rendimiento |
-| PDF difiere de la web | Inconsistencia pública | Misma instantánea validada, plantilla/versiones y pruebas visuales |
-| Dependencia de Groq o un modelo | Bloqueo operativo | Puerto neutral, adaptador sustituible, límites y edición manual |
-| Derechos insuficientes sobre imágenes/PDF | Riesgo legal | Metadatos de licencia, crédito y visibilidad antes de publicar |
+| Riesgo                                    | Impacto                                | Mitigación inicial                                                             |
+| ----------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------ |
+| IA inventa datos o altera matices         | Daño reputacional científico           | Salida estructurada, campos faltantes, fuentes, revisión y publicación humana  |
+| Relaciones editoriales demasiado rígidas  | Contenido difícil de mantener          | Núcleo tipado y relaciones extensibles con casos de uso probados               |
+| Exposición por RLS o URL de Storage       | Filtración de borradores               | Denegar por defecto, buckets separados, URLs firmadas y pruebas de políticas   |
+| Borrado accidental o en cascada           | Pérdida de corpus                      | Papelera, dependencias, ventana de retención, confirmación reforzada y backups |
+| Diseño espectacular pero ilegible         | Pérdida de comprensión y accesibilidad | Dirección editorial, lectura sin movimiento y presupuestos de rendimiento      |
+| PDF difiere de la web                     | Inconsistencia pública                 | Misma instantánea validada, plantilla/versiones y pruebas visuales             |
+| Dependencia de Groq o un modelo           | Bloqueo operativo                      | Puerto neutral, adaptador sustituible, límites y edición manual                |
+| Derechos insuficientes sobre imágenes/PDF | Riesgo legal                           | Metadatos de licencia, crédito y visibilidad antes de publicar                 |
 
 ## Indicadores de éxito
 
@@ -75,15 +82,17 @@ Queda fuera inicialmente:
 - Un PDF regenerado con los mismos datos, plantilla, fuentes y motor produce el mismo resultado binario o, si el motor impide identidad binaria, la misma representación visual y semántica bajo tolerancias fijadas.
 - El flujo manual funciona con el proveedor de IA desactivado.
 
-## Decisiones que requieren confirmación
+## Registro de decisiones
 
-1. Nombre público, tono editorial, idiomas de lanzamiento y política de traducción.
+Resueltas en Fase 0: español sin traducción en V1; perfil único; publicaciones manuales; contacto sin formulario; previsualización autenticada; papelera de 30 días; primer PDF futuro como ficha de investigación; ausencia de analítica; nombre técnico Picewb; contenido real y activos bloqueados hasta autorización. Véanse los ADR 0001–0003.
+
+Permanecen abiertas:
+
+1. Nombre público, tono editorial e identidad definitiva.
 2. Taxonomía real de áreas y diferencia editorial entre “resultado”, “hito” y “contribución”.
-3. Qué campos y documentos pueden ser públicos y cuáles son solo internos.
-4. Fuente canónica de publicaciones (manual, ORCID, Crossref u otra) y política de actualización.
-5. Requisitos legales: privacidad, cookies/analítica, licencias, consentimiento de contacto y retención.
-6. Necesidad de compartir previsualizaciones con personas sin cuenta.
-7. Ventana de retención en papelera (propuesta: 30 días) y política de backups/restauración.
-8. Región, presupuesto, volumen esperado y objetivos de disponibilidad de Supabase.
-9. Formatos PDF iniciales (propuesta: ficha de proyecto y ficha técnica de modelo) y requisitos de firma/DOI.
-10. Identidad fotográfica disponible, derechos de uso y accesibilidad de los materiales.
+3. Delimitación campo por campo de lo público/interno, además de las categorías siempre privadas ya aprobadas.
+4. Requisitos legales restantes: privacidad, licencias, consentimiento y retenciones.
+5. Política de backups/restauración más allá de los 30 días de papelera.
+6. Región, presupuesto, volumen y disponibilidad de Supabase.
+7. Requisitos de firma/DOI y motor/accesibilidad del PDF futuro.
+8. Inventario fotográfico, derechos, créditos y textos alternativos.

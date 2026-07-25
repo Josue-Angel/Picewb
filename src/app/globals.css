@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light;
+  --background: #f4f1e9;
+  --ink: #17201d;
+  --muted: #4d5954;
+  --line: #a8afa9;
+  --accent: #684025;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -29,7 +29,9 @@ El dominio depende de un puerto neutral, por ejemplo:
 
 ```ts
 interface EditorialAssistant {
-  generate<TInput, TOutput>(request: EditorialRequest<TInput>): Promise<EditorialResult<TOutput>>;
+  generate<TInput, TOutput>(
+    request: EditorialRequest<TInput>,
+  ): Promise<EditorialResult<TOutput>>;
 }
 ```
 
@@ -49,7 +51,7 @@ El adaptador `GroqEditorialAssistant` traduce este contrato al proveedor en un m
 8. Exigir aceptación humana por campo o propuesta antes de crear una revisión `draft`.
 9. Auditar aceptación/rechazo y métricas operativas sin registrar más datos sensibles de los necesarios.
 
-Todo texto generado se etiqueta como propuesta de IA hasta su aceptación. La aceptación no equivale a revisión científica ni permite publicar.
+Todo texto generado se etiqueta como propuesta de IA hasta su aceptación. Tras aceptación humana solo puede crear una revisión `draft`; la aceptación no equivale a revisión científica ni permite publicar. Groq y cualquier proveedor quedan expresamente fuera de Fase 1.
 
 ## Campos faltantes y procedencia
 

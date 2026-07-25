@@ -20,6 +20,8 @@ La invalidación de caché ocurre después de una transacción exitosa. Las oper
 ├── AGENTS.md
 ├── docs/
 │   ├── decisions/                 # ADRs
+│   ├── phase-0-approval.md
+│   ├── performance-budgets.md
 │   ├── product-brief.md
 │   ├── information-architecture.md
 │   ├── data-model.md
@@ -66,19 +68,19 @@ La IA solo puede proponer campos del `DocumentData`; nunca entrega HTML, CSS, co
 
 ## Fases pequeñas y verificables
 
-### Fase 0 — Confirmación de producto (actual)
+### Fase 0 — Confirmación de producto (cerrada)
 
 - Revisar estos documentos, resolver decisiones críticas y aprobar dirección artística.
 - Entregar inventario de contenido/activos y clasificación público/privado.
 - **Salida:** decisiones registradas, alcance v1 y criterios de éxito aprobados. No hay UI final.
 
-### Fase 1 — Base reproducible
+### Fase 1 — Base reproducible (implementación preparada; verificación bloqueada)
 
 - Inicializar Next.js/TypeScript estricto, lint/formato, CSS Modules, Vitest y Playwright.
 - Configurar entornos y clientes Supabase server/browser sin secretos expuestos.
 - Añadir CI con lint, tipos, unitarias y build; página técnica mínima, no diseño final.
 - **Pruebas:** configuración, variables Zod, smoke test y verificación de bundle.
-- **Salida:** clone-to-green documentado.
+- **Salida:** clone-to-green documentado. Véanse `README.md`, ADR 0004 y la CI. No requiere secretos ni proyecto Supabase activo. El cierre queda pendiente de generar el lockfile y ejecutar toda la matriz tras recuperar acceso al registro npm.
 
 ### Fase 2 — Datos, Auth y RLS
 
@@ -131,12 +133,12 @@ La IA solo puede proponer campos del `DocumentData`; nunca entrega HTML, CSS, co
 
 ## Decisiones que bloquean implementación posterior
 
-- Aprobar taxonomía, idiomas y estrategia de versiones/traducciones.
-- Definir quién puede publicar/archivar y duración de papelera.
-- Elegir tratamiento del contacto, analítica y contenido personal.
+- Aprobar taxonomía y estrategia de versiones; español sin traducción ya quedó resuelto para V1.
+- Publicación/archivo por `owner` y papelera de 30 días quedaron resueltos; falta concretar backups y reautenticación de purga.
+- Contacto sin formulario y ausencia de analítica quedaron resueltos; faltan requisitos legales finales.
 - Confirmar despliegue, región, backups y presupuesto.
 - Aportar activos con derechos y contenido inicial verificable.
 - Aprobar motor PDF tras spike y política de accesibilidad documental.
 - Aprobar tratamiento de datos por IA antes de activar Groq.
 
-No se avanzará de la Fase 0 hasta recibir revisión explícita.
+La Fase 0 fue aprobada en `docs/phase-0-approval.md` y autorizó exclusivamente Fase 1. No se comenzará Fase 2 sin una nueva revisión explícita.

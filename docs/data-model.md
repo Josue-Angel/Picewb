@@ -26,14 +26,14 @@ Instantáneas: `id`, `entity_type`, `entity_id`, `revision_no`, `payload` JSONB 
 
 Todas incorporan campos editoriales comunes mediante columnas reales: `id`, `status`, `slug`, `title`, `summary`, `body_blocks`, SEO opcional, fechas de publicación/archivo/borrado y actores correspondientes.
 
-| Tabla | Campos específicos iniciales |
-| --- | --- |
-| `research_areas` | `short_title`, `questions`, `methods`, `sort_order` |
-| `projects` | `subtitle`, `started_on`, `ended_on`, `ongoing`, `problem`, `approach`, `limitations` |
-| `ai_models` | `version_label`, `purpose`, `input_spec`, `output_spec`, `intended_use`, `limitations`, `evaluation_summary`, `repository_url` |
-| `publications` | `citation_title`, `abstract`, `publication_type`, `published_on`, `doi`, `venue`, `external_url`, `citation_data` |
-| `institutions` | `name`, `short_name`, `website_url`, `location`, `description` |
-| `results` | `statement`, `evidence_notes`, `result_date`, `result_type` |
+| Tabla            | Campos específicos iniciales                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `research_areas` | `short_title`, `questions`, `methods`, `sort_order`                                                                            |
+| `projects`       | `subtitle`, `started_on`, `ended_on`, `ongoing`, `problem`, `approach`, `limitations`                                          |
+| `ai_models`      | `version_label`, `purpose`, `input_spec`, `output_spec`, `intended_use`, `limitations`, `evaluation_summary`, `repository_url` |
+| `publications`   | `citation_title`, `abstract`, `publication_type`, `published_on`, `doi`, `venue`, `external_url`, `citation_data`              |
+| `institutions`   | `name`, `short_name`, `website_url`, `location`, `description`                                                                 |
+| `results`        | `statement`, `evidence_notes`, `result_date`, `result_type`                                                                    |
 
 `body_blocks` admite solo una unión discriminada y versionada (por ejemplo: párrafo, encabezado, cita corta, figura, lista y llamada técnica). No admite HTML o scripts arbitrarios.
 
@@ -68,9 +68,9 @@ Buckets propuestos: privado/originales y público/derivados publicados. No se ha
 
 ## Contacto y configuración
 
-- `contact_channels`: etiqueta, valor o URL, visibilidad, orden y estado; evitar exponer correo si se elige formulario protegido.
+- `contact_channels`: etiqueta, valor o URL, visibilidad, orden y estado; V1 usa únicamente correo o enlaces profesionales.
 - `site_settings`: claves tipadas y versionadas para identidad editorial, navegación y metadatos. No usarla como cajón JSON genérico ni para secretos.
-- Si se incorpora formulario: `contact_submissions` privado, cifrado/retención definida, rate limiting y protección antiabuso; requiere decisión legal previa.
+- `contact_submissions` queda explícitamente fuera de V1; cualquier formulario futuro requerirá ADR, base legal, cifrado/retención, rate limiting y protección antiabuso.
 
 ## Asistencia editorial y PDF
 
@@ -84,7 +84,9 @@ No guardar claves del proveedor ni razonamiento interno del modelo.
 
 - `published` exige `published_at`, slug único público, campos obligatorios, derechos de activos resueltos y al menos una fuente cuando el tipo lo requiera.
 - `deleted` exige `deleted_at` y `deleted_by`; cualquier otro estado los mantiene nulos.
-- Restaurar siempre conduce a `draft`; publicar requiere pasar por `review`.
+- Restaurar siempre conduce a `draft`; publicar requiere pasar por `review` y solo `owner` puede publicar o archivar en V1.
+- El estado `deleted` es elegible para purga tras 30 días, sujeto a dependencias, confirmación y política de backups.
+- Las publicaciones se capturan manualmente; `doi` y `external_url` son opcionales cuando existan.
 - `archived` no aparece públicamente salvo que el producto decida una colección histórica explícita.
 - Borrado lógico no usa `ON DELETE CASCADE`. La purga se ejecuta en un servicio transaccional que verifica dependencias y deja auditoría/tombstone según política.
 - Slugs se reservan o se redirigen mediante `slug_redirects(entity_type, entity_id, old_slug, new_slug)`.
@@ -104,7 +106,7 @@ No guardar claves del proveedor ni razonamiento interno del modelo.
 ## Decisiones abiertas
 
 - Estrategia de versiones publicadas: instantánea separada recomendada frente a edición directa de fila.
-- Contenido multilingüe: tablas de traducción recomendadas frente a columnas por idioma.
+- Modelo multilingüe futuro: V1 será únicamente en español y no tendrá traducción automática.
 - Vocabulario controlado de tipos de relación, publicación y resultado.
-- Política de autoría, formato de citas y fuente bibliográfica canónica.
+- Política de autoría y formato de citas; la captura manual ya fue aprobada como fuente de V1.
 - Retención de revisiones, auditoría, ejecuciones de IA y archivos purgados.

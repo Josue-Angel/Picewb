@@ -75,16 +75,16 @@ El área administrativa puede usar tablas y formularios cuando son la representa
 
 ## Matriz de transiciones y permisos
 
-| Acción | `editor` | `owner` | Condición |
-| --- | --- | --- | --- |
-| Crear/editar `draft` | Sí | Sí | Validación y alcance permitido |
-| Enviar `draft` a `review` | Sí | Sí | Campos mínimos completos |
-| Devolver `review` a `draft` | Sí | Sí | Acción auditada |
-| Publicar `review` | Sí, si se confirma esta política | Sí | Revisión humana, validación estricta |
-| Archivar `published` | Sí, si se confirma esta política | Sí | Acción auditada |
-| Enviar a papelera | Sí | Sí | Dependencias visibles; no cascada implícita |
-| Restaurar como `draft` | Sí | Sí | Revalidación completa |
-| Purgar | No | Sí | Retención, dependencias y confirmación reforzada |
-| Gestionar roles/integraciones | No | Sí | Auditoría obligatoria |
+| Acción                        | `editor` | `owner` | Condición                                        |
+| ----------------------------- | -------- | ------- | ------------------------------------------------ |
+| Crear/editar `draft`          | Sí       | Sí      | Validación y alcance permitido                   |
+| Enviar `draft` a `review`     | Sí       | Sí      | Campos mínimos completos                         |
+| Devolver `review` a `draft`   | Sí       | Sí      | Acción auditada                                  |
+| Publicar `review`             | No       | Sí      | Revisión humana, validación estricta             |
+| Archivar `published`          | No       | Sí      | Acción auditada                                  |
+| Enviar a papelera             | Sí       | Sí      | Dependencias visibles; no cascada implícita      |
+| Restaurar como `draft`        | Sí       | Sí      | Revalidación completa                            |
+| Purgar                        | No       | Sí      | Retención, dependencias y confirmación reforzada |
+| Gestionar roles/integraciones | No       | Sí      | Auditoría obligatoria                            |
 
-Decisión pendiente: si publicación/archivo debe ser exclusiva del `owner` en el lanzamiento. La opción más segura es reservarla inicialmente al `owner` y delegarla tras observar el flujo.
+Decisión resuelta para el lanzamiento: publicación y archivo son exclusivos de `owner`. Cualquier delegación futura requerirá un ADR y nuevas pruebas de autorización. La previsualización de borradores exige autenticación y no admite enlaces públicos o firmados en V1.

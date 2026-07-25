@@ -4,7 +4,7 @@
 
 La dirección combina la precisión de una lámina científica con el ritmo material de un cuaderno de investigación. No imita una interfaz de instrumento ni recurre a clichés futuristas. La óptica aparece mediante encuadre, escala, foco, detalle y secuencia; la mecatrónica mediante relaciones y ensamblaje; la IA mediante modelos y evidencia, no mediante brillos o cerebros abstractos.
 
-Esta propuesta debe validarse con materiales reales y referencias autorizadas antes de construir componentes finales.
+Esta propuesta debe validarse con materiales reales y referencias autorizadas antes de construir componentes finales. Los activos reales quedan pendientes de inventario, permisos, créditos y textos alternativos; no se diseñará todavía la mascota definitiva ni se usarán imágenes generadas como identidad oficial.
 
 ## Lenguaje visual
 
@@ -23,7 +23,7 @@ Esta propuesta debe validarse con materiales reales y referencias autorizadas an
 5. **Publicaciones — columna bibliográfica.** Ritmo compacto por año con tipografía y sangría; filtros discretos, sin rejilla de tarjetas repetidas.
 6. **Instituciones — cronología situada.** Afiliaciones y colaboraciones se ordenan en tiempo/contexto; logos son secundarios y solo con permiso.
 7. **Resultados — atlas de evidencia.** Cada resultado cambia de escala según su material de respaldo; declaración y fuente permanecen juntas.
-8. **Contacto — cierre sobrio.** Texto directo y canales profesionales, sin formulario invasivo salvo que se apruebe su tratamiento de datos.
+8. **Contacto — cierre sobrio.** Texto directo, correo o enlaces profesionales; V1 no tendrá formulario.
 
 ## Movimiento
 

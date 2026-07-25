@@ -40,4 +40,4 @@ Este repositorio contiene una plataforma científica personal. Estas reglas se a
 - Mantener sincronizados esquemas, migraciones, tipos, validadores y documentación.
 - Ejecutar como mínimo formato, lint, comprobación de tipos y pruebas pertinentes antes de cerrar una fase.
 - Registrar decisiones arquitectónicas significativas en `docs/decisions/` mediante ADR breves (contexto, decisión, consecuencias y estado).
-- No desarrollar pantallas finales hasta que los documentos iniciales hayan sido revisados y las decisiones abiertas estén confirmadas.
+- La Fase 0 está aprobada y autoriza únicamente la base reproducible de Fase 1. No desarrollar pantallas finales ni comenzar Fase 2 hasta una nueva revisión explícita.
