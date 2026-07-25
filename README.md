@@ -77,4 +77,4 @@ Los presupuestos iniciales se documentan en `docs/performance-budgets.md`. El al
 
 ## Limitación conocida de esta entrega
 
-El proxy del entorno devolvió HTTP 403 para el registro npm. No fue posible descargar dependencias, generar `package-lock.json` ni ejecutar lint, typecheck, pruebas y build con dependencias locales. La Fase 1 no debe considerarse formalmente cerrada hasta generar el lockfile y completar sin errores la secuencia clone-to-green anterior.
+El proxy del entorno sigue devolviendo HTTP 403 para el registro oficial de npm. No fue posible descargar dependencias, generar `package-lock.json` ni ejecutar lint, typecheck, pruebas y build con dependencias locales. La Fase 1 no debe considerarse formalmente cerrada hasta generar el lockfile y completar sin errores la secuencia clone-to-green anterior. El diagnóstico y los comandos seguros para Windows están en `docs/phase-1-blocker.md`.

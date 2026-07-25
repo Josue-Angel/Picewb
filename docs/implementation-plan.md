@@ -80,7 +80,7 @@ La IA solo puede proponer campos del `DocumentData`; nunca entrega HTML, CSS, co
 - Configurar entornos y clientes Supabase server/browser sin secretos expuestos.
 - Añadir CI con lint, tipos, unitarias y build; página técnica mínima, no diseño final.
 - **Pruebas:** configuración, variables Zod, smoke test y verificación de bundle.
-- **Salida:** clone-to-green documentado. Véanse `README.md`, ADR 0004 y la CI. No requiere secretos ni proyecto Supabase activo. El cierre queda pendiente de generar el lockfile y ejecutar toda la matriz tras recuperar acceso al registro npm.
+- **Salida:** clone-to-green documentado. Véanse `README.md`, ADR 0004 y la CI. No requiere secretos ni proyecto Supabase activo. El cierre queda pendiente de generar el lockfile y ejecutar toda la matriz tras recuperar acceso al registro npm; el diagnóstico vigente está en `docs/phase-1-blocker.md`.
 
 ### Fase 2 — Datos, Auth y RLS
 
