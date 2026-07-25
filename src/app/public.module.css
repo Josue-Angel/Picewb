@@ -1,0 +1,315 @@
+.main {
+  width: min(100% - 2rem, 88rem);
+  margin: auto;
+}
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 4rem 0 5rem;
+}
+.kicker,
+.label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero h1,
+.pageHead h1,
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  margin: 0.8rem 0;
+  font-size: clamp(3rem, 13vw, 8.8rem);
+}
+.hero h1 em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.lede {
+  max-width: 45rem;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  line-height: 1.45;
+}
+.notice {
+  max-width: 35rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.sectionHead {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.sectionHead h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+.sectionHead p {
+  max-width: 35rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.areas {
+  position: relative;
+  display: grid;
+}
+.area {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ink);
+}
+.area span {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+.area h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+}
+.area p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 35rem;
+  line-height: 1.5;
+}
+.researchGrid {
+  display: grid;
+  gap: 0;
+}
+.researchItem {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.researchItem:first-child {
+  border-color: var(--ink);
+}
+.researchItem small {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.researchItem h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 3.5rem);
+  line-height: 1;
+  margin: 0;
+}
+.researchItem p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.chain {
+  display: grid;
+  gap: 0;
+}
+.chain a,
+.chain div {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ink);
+}
+.chain b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-top: 0.5rem;
+}
+.bibliography {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bibliography li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+.bibliography time {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.bibliography strong {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.bibliography small {
+  color: var(--muted);
+}
+.institutions {
+  display: grid;
+  gap: 2rem;
+}
+.institution {
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--accent);
+}
+.institution h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin: 0;
+}
+.institution p {
+  max-width: 40rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.contact {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+.contact h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  margin: 0;
+}
+.contact a {
+  font-size: 1.2rem;
+}
+.pageHead {
+  padding: 4rem 0 3rem;
+}
+.pageHead h1 {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+}
+.pageHead p {
+  max-width: 42rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+.detailGrid {
+  display: grid;
+  gap: 3rem;
+  padding: 3rem 0;
+}
+.prose {
+  display: grid;
+  gap: 2.5rem;
+}
+.prose section h2 {
+  font: 400 2rem var(--serif);
+  margin: 0 0 0.8rem;
+}
+.prose p,
+.prose li {
+  line-height: 1.7;
+  color: var(--muted);
+}
+.prose ul {
+  padding-left: 1.2rem;
+}
+.aside {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+}
+.termList {
+  margin: 0;
+}
+.termList div {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.termList dt {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.termList dd {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}
+.empty {
+  padding: 3rem 0;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+}
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    padding: 6rem 0 7rem;
+  }
+  .sectionHead {
+    grid-template-columns: 1fr 0.7fr;
+    align-items: end;
+  }
+  .area:nth-child(2) {
+    margin-left: 10%;
+  }
+  .area:nth-child(3) {
+    margin-left: 20%;
+  }
+  .researchItem {
+    grid-template-columns: 8rem 1fr 1fr;
+    align-items: start;
+  }
+  .chain {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chain a,
+  .chain div {
+    padding: 2rem;
+    border-left: 1px solid var(--line);
+  }
+  .bibliography li {
+    grid-template-columns: 9rem 1fr 15rem;
+  }
+  .institutions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact {
+    grid-template-columns: 1.5fr 0.5fr;
+  }
+  .detailGrid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.5fr);
+  }
+}
+@media (min-width: 75rem) {
+  .hero {
+    min-height: calc(100vh - 6rem);
+  }
+  .researchGrid .researchItem:nth-child(2) {
+    margin-left: 12%;
+  }
+  .researchGrid .researchItem:nth-child(3) {
+    margin-left: 4%;
+  }
+}

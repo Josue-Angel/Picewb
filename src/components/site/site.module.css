@@ -1,0 +1,143 @@
+.header {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 88rem);
+  margin: auto;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+.brand small {
+  display: block;
+  font: 600 0.65rem var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  gap: 0.25rem 1.1rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav a {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 0;
+  color: inherit;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover {
+  border-color: currentColor;
+}
+.nav span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.footer {
+  display: grid;
+  gap: 1rem;
+  width: min(100% - 2rem, 88rem);
+  margin: 5rem auto 0;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.footer p {
+  margin: 0;
+}
+.footer span {
+  color: var(--accent);
+}
+.footer a {
+  color: inherit;
+}
+.figure {
+  margin: 0;
+}
+.optic {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: #d9d5c8;
+  border: 1px solid var(--line);
+}
+.optic:before,
+.optic:after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  width: 62%;
+  aspect-ratio: 1;
+  left: 18%;
+  top: 8%;
+}
+.optic:after {
+  width: 28%;
+  left: 35%;
+  top: 25%;
+  border-color: var(--ink);
+}
+.optic i {
+  position: absolute;
+  display: block;
+  width: 120%;
+  height: 1px;
+  background: var(--ink);
+  left: -10%;
+  top: 50%;
+  transform: rotate(-16deg);
+}
+.optic i:nth-child(2) {
+  transform: rotate(22deg);
+  background: var(--accent);
+}
+.optic i:nth-child(3) {
+  transform: rotate(0);
+  top: 73%;
+}
+.optic b {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  background: var(--accent);
+  left: 48%;
+  top: 47%;
+  border-radius: 50%;
+}
+.figure figcaption {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.figure figcaption span {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (min-width: 48rem) {
+  .header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 1.6rem 0;
+  }
+  .footer {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .nav {
+    gap: 2rem;
+  }
+}
