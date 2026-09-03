@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Mail, FileText, Microscope, GraduationCap } from "lucide-react";
+import { ShieldCheck, Mail, Camera, Flame, GraduationCap } from "lucide-react";
 
 
 export function Footer() {
@@ -8,14 +8,15 @@ export function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-slate-100 font-serif text-base font-medium">
-            <Microscope className="w-4 h-4 text-accent" />
-            <span>Laboratorio de Óptica & IA</span>
+            <Camera className="w-4 h-4 text-amber-400" />
+            <span>Dr. Raúl Castro Ortega</span>
           </div>
           <p className="text-ink-muted text-xs font-sans leading-relaxed">
-            Plataforma de presentación e investigación no invasiva en opto-mecatrónica, procesamiento digital de imágenes biomédicas y modelos PINN informados físicamente.
+            Doctor en Optomecatrónica · Profesor Investigador de Tiempo Completo en la Universidad Politécnica de Tulancingo (UPT). Laboratorio de Visión por Computadora.
           </p>
-          <div className="badge-warm text-[10px]">
-            DEMO · DATOS ROTULADOS
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-950/40 border border-amber-500/40 text-amber-300 text-[10px]">
+            <Flame className="w-3 h-3 text-amber-400" />
+            <span>SPIE Photonics Europe 2026</span>
           </div>
         </div>
 
@@ -25,23 +26,28 @@ export function Footer() {
           </div>
           <ul className="space-y-2">
             <li>
+              <Link href="/#proyecto-francia" className="hover:text-slate-200 transition-colors">
+                SPIE Francia (Termografía)
+              </Link>
+            </li>
+            <li>
               <Link href="/investigacion" className="hover:text-slate-200 transition-colors">
                 Líneas de Investigación
               </Link>
             </li>
             <li>
               <Link href="/proyectos" className="hover:text-slate-200 transition-colors">
-                Atlas de Proyectos
+                Proyectos & Desarrollo
               </Link>
             </li>
             <li>
-              <Link href="/modelos" className="hover:text-slate-200 transition-colors">
-                Modelos de IA (PINNs)
+              <Link href="/#fotografia" className="hover:text-slate-200 transition-colors">
+                Fotografía & Óptica
               </Link>
             </li>
             <li>
-              <Link href="/publicaciones" className="hover:text-slate-200 transition-colors">
-                Columna Bibliográfica
+              <Link href="/fichas" className="hover:text-amber-300 transition-colors text-amber-400 font-bold">
+                Exportar Fichas PDF
               </Link>
             </li>
           </ul>
@@ -49,20 +55,20 @@ export function Footer() {
 
         <div>
           <div className="text-accent uppercase tracking-wider text-xs mb-3 font-semibold">
-            Gobernanza & Métodos
+            Afiliación & Acreditación
           </div>
           <ul className="space-y-2.5">
             <li className="flex items-center gap-2 text-ink-muted">
+              <GraduationCap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Universidad Politécnica de Tulancingo (UPT)</span>
+            </li>
+            <li className="flex items-center gap-2 text-ink-muted">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Validación y Firma Humana</span>
+              <span>SNII / CONAHCYT Investigador</span>
             </li>
             <li className="flex items-center gap-2 text-ink-muted">
-              <GraduationCap className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span>Metrología Sub-micrométrica</span>
-            </li>
-            <li className="flex items-center gap-2 text-ink-muted">
-              <FileText className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Trazabilidad de Citas & DOI</span>
+              <Flame className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Miembro SPIE (Optics & Photonics)</span>
             </li>
           </ul>
         </div>
@@ -72,24 +78,28 @@ export function Footer() {
             Contacto de Laboratorio
           </div>
           <a
-            href="mailto:contacto.laboratorio@demo-investigador.org"
+            href="mailto:raul.castro@upt.edu.mx"
             className="flex items-center gap-1.5 text-slate-300 hover:text-accent mb-3 transition-colors"
           >
-            <Mail className="w-3.5 h-3.5 text-accent" />
-            <span>contacto.laboratorio@demo-investigador.org</span>
+            <Mail className="w-3.5 h-3.5 text-amber-400" />
+            <span>raul.castro@upt.edu.mx</span>
           </a>
           <p className="text-[11px] text-ink-faint font-sans leading-relaxed">
-            Consultas sobre colaboraciones académicas, estancias de investigación y acceso a bancos de datos experimentales.
+            Laboratorio de Visión por Computadora · Universidad Politécnica de Tulancingo. Calle Ingenierías #1, Huapalcalco, Tulancingo de Bravo, Hidalgo, México.
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto border-t border-line mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-ink-faint gap-3">
+      <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ink-faint">
         <div>
-          © 2026 Laboratorio de Óptica Biomédica e Inteligencia Artificial.
+          © {new Date().getFullYear()} Dr. Raúl Castro Ortega · Universidad Politécnica de Tulancingo (UPT).
         </div>
-        <div className="font-mono">
-          Next.js 15 · TypeScript · Zod · Supabase / Firebase · Groq
+        <div className="flex items-center gap-4">
+          <span>Doctor en Optomecatrónica</span>
+          <span>·</span>
+          <span>SPIE Member</span>
+          <span>·</span>
+          <span>SNII CONAHCYT</span>
         </div>
       </div>
     </footer>

@@ -35,47 +35,50 @@ vi.mock("framer-motion", () => {
     return MotionEl;
   }
   return {
-    motion: {
-      h1: createEl("h1"),
-      p: createEl("p"),
-      div: createEl("div"),
-      circle: createEl("circle"),
-      path: createEl("path"),
-    },
+    motion: new Proxy(
+      {},
+      {
+        get: (_target, prop: string) => createEl(prop),
+      },
+    ),
     AnimatePresence: ({ children }: { children: React.ReactNode }) => children,
     useReducedMotion: () => false,
   };
 });
 
 
+
 import HomePage from "@/app/(public)/page";
 
-describe("Página de Inicio del Cuaderno Óptico Científico", () => {
-  it("renderiza el titular principal y la etiqueta DEMO", () => {
+describe("Portafolio Científico y Digital del Dr. Raúl Castro Ortega", () => {
+  it("renderiza el titular principal del Dr. Raúl Castro Ortega", () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole("heading", {
-        name: /Metrología Óptica.*Procesamiento de Imágenes/i,
+        name: /Dr\. Raúl Castro Ortega/i,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getAllByText(
-        /PLATAFORMA CIENTÍFICA & MÉDICA · ROTULADA DEMO/i,
+        /SPIE Photonics Europe · Estrasburgo, Francia/i,
       )[0],
     ).toBeInTheDocument();
   });
 
-  it("renderiza las secciones de investigación, modelos de IA y publicaciones", () => {
+  it("renderiza la sección de termografía mamaria, fotografía y líneas de investigación", () => {
     render(<HomePage />);
 
     expect(
-      screen.getAllByText(/Opto-mecatrónica y Metrología Óptica/i)[0],
+      screen.getAllByText(/Termografía Dinámica & Detección Temprana/i)[0],
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/OCT-Boundary-PINN/i)[0]).toBeInTheDocument();
     expect(
-      screen.getAllByText(/Dynamic Speckle Interferometry for Sub-Micron/i)[0],
+      screen.getAllByText(/Fotografía & Fenómenos Ópticos/i)[0],
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Pilares de Investigación Científica/i)[0],
     ).toBeInTheDocument();
   });
 });
+
 

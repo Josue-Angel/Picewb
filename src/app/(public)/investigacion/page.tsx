@@ -19,7 +19,7 @@ export default function ResearchAreasPage() {
           Líneas de Investigación y Metodología Óptica
         </h1>
         <p className="text-ink-muted max-w-3xl text-sm sm:text-base font-sans">
-          Exploración sistemática en interferometría digital, metrología no invasiva de tejidos biológicos y modelos de inteligencia artificial informados por las leyes de la física.
+          Líneas científicas lideradas por el Dr. Raúl Castro Ortega en la Universidad Politécnica de Tulancingo (UPT): termografía dinámica con redes de atención, biometría vascular, análisis fractal y optomecatrónica.
         </p>
       </div>
 
