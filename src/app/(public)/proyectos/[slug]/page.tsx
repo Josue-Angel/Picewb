@@ -13,6 +13,10 @@ interface ProjectSlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return DEMO_PROJECTS.map((p) => ({ slug: p.slug }));
+}
+
 export default async function ProjectSlugPage({
   params,
 }: ProjectSlugPageProps) {
@@ -22,6 +26,7 @@ export default async function ProjectSlugPage({
   if (!project) {
     notFound();
   }
+
 
   const relatedPublications = DEMO_PUBLICATIONS.filter((pub) =>
     project.publicationIds.includes(pub.id),

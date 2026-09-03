@@ -14,6 +14,10 @@ interface ModelSlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return DEMO_AI_MODELS.map((m) => ({ slug: m.slug }));
+}
+
 export default async function ModelSlugPage({ params }: ModelSlugPageProps) {
   const { slug } = await params;
   const model = DEMO_AI_MODELS.find((m) => m.slug === slug);
@@ -21,6 +25,7 @@ export default async function ModelSlugPage({ params }: ModelSlugPageProps) {
   if (!model) {
     notFound();
   }
+
 
   return (
     <div className="space-y-12 py-6">

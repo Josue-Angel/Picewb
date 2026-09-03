@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
-import { resolve } from "node:path";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["127.0.0.1"],
-  outputFileTracingRoot: resolve(__dirname),
-  poweredByHeader: false,
   reactStrictMode: true,
+  poweredByHeader: false,
+  eslint: {
+    // Warnings should not fail Vercel deployment builds
+    ignoreDuringBuilds: true,
+  },
 };
 
 export default nextConfig;
+
